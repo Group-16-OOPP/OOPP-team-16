@@ -45,11 +45,13 @@ public class GameInitializer {
         LevelSelect levelSelect = new LevelSelect(levelManager, game::setGameState);
         Leaderboard leaderboard = new Leaderboard(levelManager);
 
-        gameStateManager = new GameStateManager(new GamingState(controller, view), new MenuState(mainMenu),
-                new LeaderboardState(leaderboard), new LevelSelectState(levelSelect, game::setGameState));
+        gameStateManager = new GameStateManager(
+                new GamingState(controller, view, player, audioController,model,game::setGameState), 
+                new MenuState(mainMenu),
+                new LeaderboardState(leaderboard,game::setGameState), 
+                new LevelSelectState(levelSelect, game::setGameState));
 
-        keyboardInputs = new KeyboardInputs(player, audioController, model, gameStateManager,
-                mainMenu, leaderboard, game::setGameState);
+        keyboardInputs = new KeyboardInputs(gameStateManager);
         mouseInputs = new MouseInputs(gameStateManager);
     }
 
