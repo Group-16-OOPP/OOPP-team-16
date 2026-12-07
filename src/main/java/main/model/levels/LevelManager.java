@@ -221,7 +221,7 @@ public class LevelManager {
     }
 
     public boolean isLevelUnlocked(int levelIndex) {
-        return completedLevels.contains(levelIndex);
+        return true;
     }
 
     public int getLevelCount() {
